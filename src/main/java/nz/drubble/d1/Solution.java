@@ -1,20 +1,18 @@
-package d1;
+package nz.drubble.d1;
 
 
 import java.util.*;
 import java.util.stream.Stream;
+
+import nz.drubble.utils.Util;
+
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public class Solution {
     public static void main(String[] args) throws IOException {
         System.out.println("TOP 3 SOL: " + top3IdsSol());
         System.out.println("BOTTOM 3 SOL: " + bottom3IdsSol());
-
     } 
-
-
 
     private static long bottom3IdsSol() throws IOException {
         long x = getLeaderBoard().descendingSet()
@@ -35,8 +33,6 @@ public class Solution {
     }
 
     public static TreeSet<Map.Entry<Integer, Integer>> getLeaderBoard() throws IOException {
-        Path inputFilePath = Path.of("input.txt");
-        
         Map<Integer, Integer> hm = new HashMap<>();
         TreeSet<Map.Entry<Integer, Integer>> leaderboard 
             = new TreeSet<>(
@@ -46,9 +42,8 @@ public class Solution {
                     return Integer.compare(a.getKey(), b.getKey());
                 }
             );
-
-
-        try (Stream<String> ids = Files.lines(inputFilePath)) {
+            
+        try (Stream<String> ids = Util.getLinesAsStreamOfStrings("input_d1.txt")) {
             ids.forEach(e->{
                 
                 int id = Integer.parseInt(e);

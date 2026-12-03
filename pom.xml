@@ -1,0 +1,43 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>nz.drubble</groupId>
+  <artifactId>advent-of-code</artifactId>
+  <version>1</version>
+
+
+  <build>
+    <!-- // Source - https://stackoverflow.com/a/19882890
+    // Posted by Kai Sternad
+    // Retrieved 2026-12-03, License - CC BY-SA 3.0 -->
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.7.0</version>
+            <executions>
+                <execution>
+                    <id>D1</id>
+                    <goals>
+                        <goal>java</goal>
+                    </goals>
+                    <configuration>
+                        <mainClass>nz.drubble.d1.Solution</mainClass>
+                        <includePluginDependencies>false</includePluginDependencies>
+                    </configuration>
+                </execution>
+                <execution>
+                    <id>D2</id>
+                    <goals>
+                        <goal>java</goal>
+                    </goals>
+                    <configuration>
+                        <mainClass>nz.drubble.d2.Solution</mainClass>
+                        <includePluginDependencies>false</includePluginDependencies>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+
+  </build>
+</project>
