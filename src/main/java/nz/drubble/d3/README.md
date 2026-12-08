@@ -175,3 +175,4 @@ This map contains 196 squares:
 ```
 Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
 
+PART 2:972

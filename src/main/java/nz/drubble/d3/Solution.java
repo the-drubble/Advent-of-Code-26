@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 public class Solution {
+    // TODO: needs cleaning and effeciency improvments
 
     private static final String filename = "input_d3.txt";
     private static HashSet<Square> completedHashCache = new HashSet<>();
@@ -16,13 +17,15 @@ public class Solution {
     private static final int xLengthOfForrest = forrest.getFirst().length();
     private static final int yLengthOfForrest = forrest.size();
     public static void main(String[] args) {
+        part1();
+        completedHashCache.clear();
         part2();
-        System.out.println(completedHashCache.size());
+
     }
 
     public static void part1() {
         finder();
-        System.out.println(completedHashCache.size());
+        System.out.println("PART 1:" + completedHashCache.size());
     }
 
     public static void part2() {
@@ -49,6 +52,7 @@ public class Solution {
                 }
             }
         }
+        System.out.println("PART 2:" + completedHashCache.size());
     }
 
     private static List<Coordinate> coordinatesOfTreesList() {
@@ -60,10 +64,6 @@ public class Solution {
                     filter(i -> e.charAt(i) == '#').
                     boxed().map(el -> new Coordinate(el, currYLevel));
         }).toList();
-    }
-
-    public static void findSquares2(int x, int y) {
-
     }
 
     private static void finder() {
